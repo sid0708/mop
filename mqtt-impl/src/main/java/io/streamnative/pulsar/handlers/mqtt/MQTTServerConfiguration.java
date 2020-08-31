@@ -28,6 +28,8 @@ public class MQTTServerConfiguration extends ServiceConfiguration {
 
     @Category
     private static final String CATEGORY_MQTT = "MQTT on Pulsar";
+    @Category
+    private static final String CATEGORY_MQTT_PROXY = "MQTT Proxy";
 
     //
     // --- MQTT on Pulsar Broker configuration ---
@@ -74,4 +76,18 @@ public class MQTTServerConfiguration extends ServiceConfiguration {
             doc = "Default Pulsar namespace that the MQTT server used."
     )
     private String defaultNamespace = "default";
+
+    @FieldContext(
+            category = CATEGORY_MQTT_PROXY,
+            required = false,
+            doc = "The mqtt proxy port"
+    )
+    private int mqttProxyPort = 5682;
+
+    @FieldContext(
+            category = CATEGORY_MQTT_PROXY,
+            required = false,
+            doc = "Whether start mqtt protocol handler with proxy"
+    )
+    private boolean mqttProxyEnable = false;
 }
