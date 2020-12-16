@@ -54,6 +54,14 @@ public class SimpleIntegrationTest extends MQTTTestBase {
         };
     }
 
+    @DataProvider(name = "batchEnabled")
+    public Object[][] batchEnabled() {
+        return new Object[][] {
+                { true },
+                { false }
+        };
+    }
+
     @Test
     public void testSimpleMqttPubAndSubQos0() throws Exception {
         final String topicName = "persistent://public/default/qos0";
@@ -200,6 +208,95 @@ public class SimpleIntegrationTest extends MQTTTestBase {
                 + batchEnabled;
         MQTT mqtt = new MQTT();
         mqtt.setHost("127.0.0.1", getMqttBrokerPortList().get(0));
+        BlockingConnection connection = mqtt.blockingConnection();
+        connection.connect();
+        Topic[] topics = { new Topic(topicName, QoS.AT_MOST_ONCE) };
+        connection.subscribe(topics);
+        String message = "Hello MQTT";
+
+        int messages = 10000;
+        Producer<String> producer = pulsarClient.newProducer(Schema.STRING)
+                .topic(topicName)
+                .blockIfQueueFull(true)
+                .enableBatching(batchEnabled)
+                .create();
+        for (int i = 0; i < messages; i++) {
+            producer.sendAsync(message + i);
+        }
+
+        for (int i = 0; i < messages; i++) {
+            Message received = connection.receive();
+            Assert.assertEquals(new String(received.getPayload()), (message + i));
+        }
+
+        Assert.assertEquals(admin.topics().getStats(topicName).subscriptions.size(), 1);
+        Assert.assertEquals(admin.topics().getStats(topicName)
+                .subscriptions.entrySet().iterator().next().getValue().msgBacklog, 0);
+        connection.disconnect();
+    }
+
+    @Test
+    public void testBacklogShouldBeZeroWithQos0() throws Exception {
+        final String topicName = "persistent://public/default/testBacklogShouldBeZeroWithQos0";
+        MQTT mqtt = new MQTT();
+        mqtt.setHost("127.0.0.1", 1883);
+        BlockingConnection connection = mqtt.blockingConnection();
+        connection.connect();
+        Topic[] topics = { new Topic(topicName, QoS.AT_MOST_ONCE) };
+        connection.subscribe(topics);
+        String message = "Hello MQTT";
+
+        int messages = 10000;
+        for (int i = 0; i < messages; i++) {
+            connection.publish(topicName, (message + i).getBytes(), QoS.AT_MOST_ONCE, false);
+        }
+
+        for (int i = 0; i < messages; i++) {
+            Message received = connection.receive();
+            Assert.assertEquals(new String(received.getPayload()), (message + i));
+        }
+
+        Assert.assertEquals(admin.topics().getStats(topicName).subscriptions.size(), 1);
+        Assert.assertEquals(admin.topics().getStats(topicName)
+                .subscriptions.entrySet().iterator().next().getValue().msgBacklog, 0);
+        connection.disconnect();
+    }
+
+    @Test
+    public void testBacklogShouldBeZeroWithQos1() throws Exception {
+        final String topicName = "persistent://public/default/testBacklogShouldBeZeroWithQos1";
+        MQTT mqtt = new MQTT();
+        mqtt.setHost("127.0.0.1", 1883);
+        BlockingConnection connection = mqtt.blockingConnection();
+        connection.connect();
+        Topic[] topics = { new Topic(topicName, QoS.AT_LEAST_ONCE) };
+        connection.subscribe(topics);
+        String message = "Hello MQTT";
+
+        int messages = 10000;
+        for (int i = 0; i < messages; i++) {
+            connection.publish(topicName, (message + i).getBytes(), QoS.AT_LEAST_ONCE, false);
+        }
+
+        for (int i = 0; i < messages; i++) {
+            Message received = connection.receive();
+            Assert.assertEquals(new String(received.getPayload()), (message + i));
+            received.ack();
+        }
+
+        Thread.sleep(1000);
+        Assert.assertEquals(admin.topics().getStats(topicName).subscriptions.size(), 1);
+        Assert.assertEquals(admin.topics().getStats(topicName)
+                .subscriptions.entrySet().iterator().next().getValue().msgBacklog, 0);
+        connection.disconnect();
+    }
+
+    @Test(dataProvider = "batchEnabled")
+    public void testBacklogShouldBeZeroWithQos0AndSendByPulsar(boolean batchEnabled) throws Exception {
+        final String topicName = "persistent://public/default/testBacklogShouldBeZeroWithQos0AndSendByPulsar-"
+                + batchEnabled;
+        MQTT mqtt = new MQTT();
+        mqtt.setHost("127.0.0.1", 1883);
         BlockingConnection connection = mqtt.blockingConnection();
         connection.connect();
         Topic[] topics = { new Topic(topicName, QoS.AT_MOST_ONCE) };
