@@ -5,8 +5,8 @@ FROM apachepulsar/pulsar-standalone:2.6.1 AS pulsar
 # COPY --from=pulsar /pulsar /pulsar
 
 # copy pulsar MQTT handler
-COPY mqtt-impl/target/pulsar-protocol-handler-mqtt-0.3.0-SNAPSHOT.nar /pulsar/protocols/
-COPY build-target/pulsar-io-netty-2.6.1.nar /pulsar/
+COPY release/mqtt-impl/target/pulsar-protocol-handler-mqtt-0.3.0-SNAPSHOT.nar /pulsar/protocols/
+COPY release/pulsar-io-netty-2.6.1.nar /pulsar/
 
 COPY conf/standalone.conf /pulsar/conf/
 COPY conf/netty-source-config.yaml /pulsar/conf/
