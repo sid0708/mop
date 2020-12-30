@@ -1,24 +1,13 @@
 import socket
-import sys
 
-# Create a UDP socket
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-
-server_address = ('localhost', 10000)
-message = 'This is the message.  It will be repeated.'
-
-try:
-
-    # Send data
-    print >>sys.stderr, 'sending "%s"' % message
-    sent = sock.sendto(message, server_address)
-
-    # Receive response
-    print >>sys.stderr, 'waiting to receive'
-    data, server = sock.recvfrom(4096)
-    print >>sys.stderr, 'received "%s"' % data
-
-finally:
-    print >>sys.stderr, 'closing socket'
-    sock.close()
-
+UDP_IP = "10.1.96.6"
+UDP_PORT = 30660 
+MESSAGE = b"Hello, World! From outside via UDP"
+   
+print("UDP target IP: %s" % UDP_IP)
+print("UDP target port: %s" % UDP_PORT)
+print("message: %s" % MESSAGE)
+  
+sock = socket.socket(socket.AF_INET, # Internet
+                     socket.SOCK_DGRAM) # UDP
+sock.sendto(MESSAGE, (UDP_IP, UDP_PORT))

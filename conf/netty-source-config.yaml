@@ -1,5 +1,5 @@
 configs:
-    type: "tcp"
-    host: "127.0.0.1"
-    port: 10999
+    type: "udp"
+    host: "0.0.0.0"
+    port: 10660
     numberOfThreads: 1
