@@ -1,0 +1,11 @@
+# Using files from pulsar-all docker image for pulsar
+FROM debian 
+
+COPY conf/netty-source-config.yaml /pulsar/conf/
+
+WORKDIR /pulsar
+
+# bin/pulsar-admin sources create --archive connectors/pulsar-io-netty-2.6.1.nar --tenant public --namespace default --name netty --destination-topic-name netty-topic --source-config-file conf/netty-source-config.yaml --parallelism 1 
+
+CMD ["bin/pulsar-admin", "sources create --archive connectors/pulsar-io-netty-2.6.1.nar --tenant public --namespace default --name netty --destination-topic-name netty-topic --source-config-file conf/netty-source-config.yaml --parallelism 1"] 
+

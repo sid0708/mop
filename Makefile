@@ -3,7 +3,8 @@ PACKAGE_PATH := /dev/pulsar
 PACKAGE_NAME := pulsar-mop
 # PACKAGE_VERSION := $(shell ../../GENVER)
 # PACKAGE_VERSION := 2.6.1-1118 # last version
-PACKAGE_VERSION := 2.6.2-0105
+# PACKAGE_VERSION := 2.6.1-1228 # last version
+PACKAGE_VERSION := 2.6.1-0117
 
 DOCKER := docker
 PACKAGE_REPOSITORY   := $(PACKAGE_REGISTRY)$(PACKAGE_PATH)/$(PACKAGE_NAME)
@@ -22,6 +23,10 @@ build:
 
 release: build
 	$(DOCKER) push $(IMAGE_TAG)
+
+build-s1:
+	$(DOCKER) build --tag $(IMAGE_TAG)-s1 -f Dockerfile.s1 .
+	
 
 all: debug
 
