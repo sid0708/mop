@@ -1,6 +1,6 @@
 # Using files from pulsar-all docker image for pulsar
-FROM apachepulsar/pulsar-standalone:2.6.1 AS pulsar
-# FROM registry.petuum.com/dev/pulsar-standalone:p66-2.6.1 AS pulsar
+# FROM apachepulsar/pulsar-standalone:2.6.1 AS pulsar
+FROM registry.petuum.com/dev/pulsar-standalone:p66-2.6.1 AS pulsar
 
 USER 0
 # copy pulsar MQTT handler
@@ -8,8 +8,10 @@ COPY release/pulsar-protocol-handler-mqtt-0.3.0-SNAPSHOT.nar /pulsar/protocols/
 # COPY release/pulsar-io-netty-2.6.1.nar /pulsar/
 
 COPY conf/standalone.conf /pulsar/conf/
-COPY conf/netty-source-config.yaml /pulsar/conf/
-COPY conf/start.sh /pulsar/
+COPY conf/netty-config-sweeny.yaml /pulsar/conf/
+COPY conf/netty-config-woodriver.yaml /pulsar/conf/
+COPY conf/start-standalone.sh /pulsar/
+COPY conf/start-netty.sh /pulsar/
 COPY clients/* /pulsar/clients/
 
 RUN chown -R 5000:5000 /pulsar/conf
