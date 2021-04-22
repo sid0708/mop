@@ -9,8 +9,8 @@ source_filename=logs/$source_logname.$current_time
 # set -m
 
 # create namespace for p66
-bin/pulsar-admin namespaces create $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66 &
-sleep 5s
+# bin/pulsar-admin namespaces create $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66 &
+# sleep 5s
 
 echo "Starting Pulsar netty connectors..." > $source_filename
 

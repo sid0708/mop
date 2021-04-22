@@ -1,6 +1,7 @@
 # Using files from pulsar-all docker image for pulsar
 # FROM apachepulsar/pulsar-standalone:2.6.1 AS pulsar
-FROM registry.petuum.com/dev/pulsar-standalone:p66-2.6.1 AS pulsar
+# FROM registry.petuum.com/dev/pulsar-standalone:p66-latest AS pulsar
+FROM registry.petuum.com/dev/pulsar-standalone-2.6.1:p66-0123 AS pulsar
 
 USER 0
 # copy pulsar MQTT handler
