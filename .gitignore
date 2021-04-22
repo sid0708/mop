@@ -7,8 +7,8 @@ logs
 /data
 pulsar-functions/worker/test-tenant/
 *.log
-!release/*
-*.nar
+# !release/*
+# *.nar
 
 *.versionsBackup
 */bin
