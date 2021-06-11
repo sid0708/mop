@@ -18,7 +18,7 @@ sleep 60s
 
 if [ ! -z "$NETTY_TENANT_P66" -a "$NETTY_TENANT_P66" != " " ]; then
     # create namespace for p66
-    bin/pulsar-admin namespaces create $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66
+    # bin/pulsar-admin namespaces create $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66
     # TODO: grant permission and set retention policy
     ./start-netty.sh
 fi
