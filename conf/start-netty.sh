@@ -14,7 +14,7 @@ source_filename=logs/$source_logname.$current_time
 echo "Starting Pulsar netty connectors..." > $source_filename
 
 # start netty source connector for p66/sweeny
-bin/pulsar-admin sources create --archive connectors/pulsar-io-netty-2.6.1.nar \
+bin/pulsar-admin sources create --archive connectors/pulsar-io-netty-2.6.3.nar \
     --tenant $NETTY_TENANT_P66 --namespace $NETTY_NAMESPACE_P66 --name $NETTY_SOURCE_P66_SWEENY \
     --destination-topic-name $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66/$NETTY_TOPIC_P66_SWEENY \
     --source-config-file conf/$NETTY_CONF_P66_SWEENY --parallelism $NETTY_SOURCE_REPLICA &
@@ -26,7 +26,7 @@ sleep 10s
 # bin/pulsar-admin sources delete --name $SOURCE1
 
 # start netty source connector for p66/woodriver
-bin/pulsar-admin sources create --archive connectors/pulsar-io-netty-2.6.1.nar \
+bin/pulsar-admin sources create --archive connectors/pulsar-io-netty-2.6.3.nar \
     --tenant $NETTY_TENANT_P66 --namespace $NETTY_NAMESPACE_P66 --name $NETTY_SOURCE_P66_WOODRIVER \
     --destination-topic-name $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66/$NETTY_TOPIC_P66_WOODRIVER \
     --source-config-file conf/$NETTY_CONF_P66_WOODRIVER --parallelism $NETTY_SOURCE_REPLICA &
