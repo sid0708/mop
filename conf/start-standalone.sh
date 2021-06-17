@@ -16,10 +16,22 @@ echo "Waiting for pulsar broker to be ready..." >> $source_filename
 # MUST make sure the pulsar broker is started
 sleep 60s
 
+# setting backlog_quota/retention policy
+# public/default ns is used in standalone/pcn for now
+bin/pulsar-admin namespaces set-retention -s $DEFAULT_NS_RETENTION_SIZE -t 24h public/default
+if [ $? -eq 0 ]; then
+    echo "namespace public/default retention policy set"
+fi
+bin/pulsar-admin namespaces set-backlog-quota --limit $DEFAULT_NS_BACKLOG_QUOTA --policy consumer_backlog_eviction public/default
+if [ $? -eq 0 ]; then
+    echo "namespace public/default backlog-quota policy set"
+fi
+bin/pulsar-admin namespaces set-message-ttl -ttl $DEFAULT_NS_MSG_SIZE public/default
+if [ $? -eq 0 ]; then
+    echo "namespace public/default message_ttl policy set"
+fi
+
 if [ ! -z "$NETTY_TENANT_P66" -a "$NETTY_TENANT_P66" != " " ]; then
-    # create namespace for p66
-    # bin/pulsar-admin namespaces create $NETTY_TENANT_P66/$NETTY_NAMESPACE_P66
-    # TODO: grant permission and set retention policy
     ./start-netty.sh
 fi
 
