@@ -26,7 +26,7 @@ bin/pulsar-admin namespaces set-backlog-quota --limit $DEFAULT_NS_BACKLOG_QUOTA 
 if [ $? -eq 0 ]; then
     echo "namespace public/default backlog-quota policy set"
 fi
-bin/pulsar-admin namespaces set-message-ttl -ttl $DEFAULT_NS_MSG_SIZE public/default
+bin/pulsar-admin namespaces set-message-ttl -ttl $DEFAULT_NS_MSG_TTL public/default
 if [ $? -eq 0 ]; then
     echo "namespace public/default message_ttl policy set"
 fi
