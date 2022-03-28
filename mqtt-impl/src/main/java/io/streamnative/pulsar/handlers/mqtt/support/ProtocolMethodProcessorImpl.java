@@ -129,12 +129,13 @@ public class ProtocolMethodProcessorImpl implements ProtocolMethodProcessor {
         if (existing != null) {
             log.info("The client ID is being used in an existing connection. It will be closed. CId={}", clientId);
             existing.abort();
+            sendAck(descriptor, MqttConnectReturnCode.CONNECTION_REFUSED_IDENTIFIER_REJECTED, clientId);
             return;
         }
 
         initializeKeepAliveTimeout(channel, msg, clientId);
 
-        if (!sendAck(descriptor, msg, clientId)) {
+        if (!sendAck(descriptor, MqttConnectReturnCode.CONNECTION_ACCEPTED, clientId)) {
             channel.close();
             return;
         }
@@ -270,7 +271,8 @@ public class ProtocolMethodProcessorImpl implements ProtocolMethodProcessor {
                     .getOrCreateSubscription(pulsarService, ackTopic.topicName(), clientID);
             future.thenAccept(sub -> {
                     try {
-                        MQTTConsumer consumer = new MQTTConsumer(sub, ackTopic.topicName(), clientID, serverCnx,
+                        MQTTConsumer consumer = new MQTTConsumer(sub, ackTopic.topicName(),
+                                PulsarTopicUtils.getPulsarTopicName(ackTopic.topicName()), clientID, serverCnx,
                                 ackTopic.qualityOfService(), packetIdGenerator, outstandingPacketContainer);
                         sub.addConsumer(consumer);
                         consumer.addAllPermits();
@@ -311,7 +313,8 @@ public class ProtocolMethodProcessorImpl implements ProtocolMethodProcessor {
                     Subscription subscription = topicOp.get().getSubscription(clientID);
                     if (subscription != null) {
                         try {
-                            MQTTConsumer consumer = new MQTTConsumer(subscription, topic, clientID, serverCnx, qos,
+                            MQTTConsumer consumer = new MQTTConsumer(subscription, topic,
+                                    PulsarTopicUtils.getPulsarTopicName(topic), clientID, serverCnx, qos,
                                     packetIdGenerator, outstandingPacketContainer);
                             topicOp.get().getSubscription(clientID).removeConsumer(consumer);
                             topicOp.get().unsubscribe(clientID);
@@ -382,14 +385,14 @@ public class ProtocolMethodProcessorImpl implements ProtocolMethodProcessor {
         return new MqttConnAckMessage(mqttFixedHeader, mqttConnAckVariableHeader);
     }
 
-    private boolean sendAck(ConnectionDescriptor descriptor, MqttConnectMessage msg, final String clientId) {
+    private boolean sendAck(ConnectionDescriptor descriptor, MqttConnectReturnCode returnCode, final String clientId) {
         log.info("Sending connect ACK. CId={}", clientId);
         final boolean success = descriptor.assignState(DISCONNECTED, SENDACK);
         if (!success) {
             return false;
         }
 
-        MqttConnAckMessage okResp = connAck(MqttConnectReturnCode.CONNECTION_ACCEPTED);
+        MqttConnAckMessage okResp = connAck(returnCode);
 
         descriptor.writeAndFlush(okResp);
         log.info("The connect ACK has been sent. CId={}", clientId);
