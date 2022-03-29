@@ -2,7 +2,7 @@
 # FROM apachepulsar/pulsar-standalone:2.6.1 AS pulsar
 # FROM registry.petuum.com/dev/pulsar-standalone:p66-latest AS pulsar
 # FROM registry.petuum.com/dev/pulsar-standalone-2.6.1:p66-0123 AS pulsar
-FROM registry.petuum.com/dev/apachepulsar/pulsar-standalone:2.8.3  AS pulsar
+FROM registry.petuum.com/dev/apachepulsar/pulsar:2.8.3  AS pulsar
 
 USER 0
 
