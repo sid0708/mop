@@ -22,9 +22,9 @@ COPY release/pulsar-protocol-handler-mqtt-2.9.4.1.nar /pulsar/protocols/
 # update client.conf for geo-replication
 COPY conf/standalone.conf /pulsar/conf/
 # COPY conf/client.conf /pulsar/conf/
-COPY conf/broker.conf /pulsar/conf/
+# COPY conf/broker.conf /pulsar/conf/
 # COPY LOG4J CONFIG
-COPY conf/log4j2.yaml /pulsar/conf/
+# COPY conf/log4j2.yaml /pulsar/conf/
 
 # netty related config
 COPY conf/netty-config-sweeny.yaml /pulsar/conf/
