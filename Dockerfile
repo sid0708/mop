@@ -4,7 +4,7 @@
 # FROM registry.petuum.com/dev/pulsar-standalone-2.6.1:p66-0123 AS pulsar
 # FROM registry.petuum.com/dev/apachepulsar/pulsar:2.6.4-custom-v1  AS pulsar
 # FROM registry.petuum.com/dev/apachepulsar/pulsar:2.8.4 AS pulsar
-FROM  apachepulsar/pulsar:2.9.4 AS pulsar
+FROM  registry.petuum.com/dev/apachepulsar/pulsar:2.10.3 AS pulsar
 
 USER 0
 
@@ -12,7 +12,7 @@ RUN apt-get update \
     && apt-get -y install python3.7 sudo dnsutils netcat vim
 
 # copy pulsar MQTT handler
-COPY release/pulsar-protocol-handler-mqtt-2.9.4.1.nar /pulsar/protocols/
+COPY release/pulsar-protocol-handler-mqtt-2.10.3.3.nar /pulsar/protocols/
 
 # copy netty source connector
 # COPY release/pulsar-io-netty-2.6.3.nar /pulsar/
